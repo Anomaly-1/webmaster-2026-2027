@@ -1,5 +1,5 @@
-import { notFound } from "next/navigation";
-import { playableLessons } from "../../course";
+import { notFound, redirect } from "next/navigation";
+import { lessonHref, playableLessons, previousLessons } from "../../course";
 import { lessonContent } from "../../lesson-content";
 import LessonPlayer from "../lesson-player";
 
@@ -9,6 +9,8 @@ export function generateStaticParams() {
 
 export default async function LessonPage({ params }: PageProps<"/lessons/[id]">) {
   const { id } = await params;
+  const replacement = previousLessons.get(id);
+  if (replacement) redirect(lessonHref(replacement));
   const index = playableLessons.findIndex((lesson) => lesson.id === id);
   const lesson = playableLessons[index];
   const content = lessonContent[id];

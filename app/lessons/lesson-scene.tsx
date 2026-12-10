@@ -32,19 +32,21 @@ function Monitor() {
   );
 }
 
-function Tiles() {
-  return [2, 5, 7].map((count, i) => (
-    <g key={count} transform={`translate(${24 + i * 32} ${i === 1 ? 35 : 51})`}>
-      <rect width="29" height="32" fill="#171835"/>
-      <rect x="2" y="2" width="25" height="26" fill={["#ff92bf", "#ffe199", "#88e1ec"][i]}/>
-      <path stroke="#222143" strokeWidth="2" d={Array.from({ length: count }, (_, j) => `M${14.5 + (j - (count - 1)/2)*3} 7v16`).join("")}/>
-      {i === 1 && <path fill="#fff9dc" d="M10 -11h10v4h-3v3h-4v-3h-3Z"/>}
+function Poll() {
+  return (
+    <g transform="translate(36 30)">
+      <path fill="#171835" d="M0 0h72v54H0z" />
+      <path fill="#393677" d="M3 3h66v47H3z" />
+      <path fill="#ffe4a0" d="M9 8h19v3H9zm24 0h9v3h-9z"/>
+      <path fill="#89aaff" d="M10 17h35v8H10zm0 15h16v8H10z"/>
+      <path fill="#ff9dcf" d="M45 17h17v8H45zM26 32h36v8H26z"/>
+      <path fill="#efeaff" d="M9 44h54v2H9z" />
     </g>
-  ));
+  );
 }
 
 export default function LessonScene({ demo }: { demo: LessonContent["demo"] }) {
-  const night = demo === "recommend";
+  const night = demo === "claims";
   return (
     <svg className="lesson-scene" aria-hidden="true" viewBox="0 0 144 100" shapeRendering="crispEdges">
       <defs>
@@ -72,7 +74,7 @@ export default function LessonScene({ demo }: { demo: LessonContent["demo"] }) {
       <path fill="#1c1c42" d="M0 81h144v19H0z"/>
       <path fill="#ffae99" d="M0 81h144v2H0z"/>
       <path fill="#504881" d="M0 84h144v3H0zm9 7h24v2H9zm39 5h16v2H48zm48-6h21v2H96zm35 4h13v2h-13z"/>
-      {demo === "test" ? <RooftopCat/> : night ? <Monitor/> : <Tiles/>}
+      {demo === "media" ? <RooftopCat/> : night ? <Monitor/> : <Poll/>}
     </svg>
   );
 }

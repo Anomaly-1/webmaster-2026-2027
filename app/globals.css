@@ -1,39 +1,24 @@
 @import "tailwindcss";
-@import "@fontsource-variable/nunito/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
 
 :root {
-  color-scheme: dark;
-  --page: #111624;
-  --surface: #192136;
-  --raised: #222c47;
-  --text: #f1f4ff;
-  --muted: #b5c0de;
-  --line: #3b4969;
-  --accent: #b9c4ff;
-  --pink: #ffb0d6;
-  --action: #b9c4ff;
-  --action-ink: #18254d;
-  --success: #a4e8cd;
-  --font-ui: "Nunito Variable", system-ui, sans-serif;
-  --font-label: "Cascadia Mono", Consolas, monospace;
+  color-scheme: light dark;
+  font-size: 92%;
+  --page: light-dark(#f5f8ff, #0e1524);
+  --surface: light-dark(#fff, #182237);
+  --raised: light-dark(#e6edff, #263552);
+  --text: light-dark(#142040, #f7f9ff);
+  --muted: light-dark(#425371, #c5d0e2);
+  --line: light-dark(#c7d3e9, #43516a);
+  --accent: light-dark(#354ab4, #aabaff);
+  --pink: light-dark(#a32568, #ff9dcf);
+  --success: light-dark(#166247, #a4e8cd);
+  --font-ui: "JetBrains Mono Variable", "Cascadia Mono", Consolas, monospace;
+  --font-label: var(--font-ui);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --page: #f5f7fc;
-    --surface: #fff;
-    --raised: #eaf0ff;
-    --text: #182446;
-    --muted: #4c5d7c;
-    --line: #ccd6ec;
-    --accent: #354ab4;
-    --pink: #a32568;
-    --action: #354ab4;
-    --action-ink: #fff;
-    --success: #166247;
-  }
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 body {
   margin: 0;
