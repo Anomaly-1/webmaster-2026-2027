@@ -15,25 +15,25 @@ type CourseModule = {
 export const course: CourseModule[] = [
   {
     id: "understand",
-    title: "Understand",
-    description: "Explore how AI works and where its predictions can go wrong.",
+    title: "Recognizing AI and misinformation",
+    description: "Trace media to its source, check AI claims, and spot bias.",
     lessons: [
       {
-        id: "what-is-ai",
-        title: "What is AI?",
-        description: "Change the signals that shape a recommendation.",
+        id: "real-or-artificial",
+        title: "Real or artificial?",
+        description: "Inspect two cat portraits and find out how each one was made.",
         available: true,
       },
       {
-        id: "learning-from-data",
-        title: "How AI learns",
-        description: "Classify a new object using labeled examples.",
+        id: "fact-or-hallucination",
+        title: "Fact or hallucination?",
+        description: "Check an AI summary against the original school announcement.",
         available: true,
       },
       {
-        id: "when-ai-gets-it-wrong",
-        title: "When AI gets it wrong",
-        description: "Compare the accuracy of a model across two test conditions.",
+        id: "identifying-bias",
+        title: "Spot the bias",
+        description: "Change who gets surveyed and see how a headline can mislead.",
         available: true,
       },
     ],
@@ -54,7 +54,7 @@ export const course: CourseModule[] = [
     description: "Make responsible choices about where and how to use AI.",
     lessons: [
       { id: "ai-and-schoolwork", title: "AI and schoolwork", description: "Decide when AI fits the rules of an assignment." },
-      { id: "spot-the-bias", title: "Spot the bias", description: "Ask whose perspective a system might miss." },
+      { id: "spot-the-bias", title: "Fair decisions", description: "Evaluate how an automated decision affects different people." },
       { id: "protect-your-data", title: "Protect your data", description: "Know what to keep out of an AI tool." },
     ],
   },
@@ -63,6 +63,12 @@ export const course: CourseModule[] = [
 export const playableLessons = course.flatMap((module) =>
   module.lessons.filter((lesson) => lesson.available),
 );
+export const previousLessons = new Map([
+  ["what-is-ai", "real-or-artificial"],
+  ["learning-from-data", "fact-or-hallucination"],
+  ["when-ai-gets-it-wrong", "identifying-bias"],
+]);
+
 export const lessonXp = 20;
 
 export function lessonHref(id: string) {

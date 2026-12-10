@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { lessonHref, lessonXp, type LessonSummary } from "../course";
 import type { LessonContent } from "../lesson-content";
-import { completeLesson, useCompletions } from "../progress";
+import { completeLesson, useProgress } from "../progress";
 import LessonDemo from "./demos";
 import LessonScene from "./lesson-scene";
 import "./lesson.css";
@@ -16,7 +16,7 @@ export default function LessonPlayer({ lesson, content, next }: {
   content: LessonContent;
   next?: LessonSummary;
 }) {
-  const completed = useCompletions();
+  const { xp } = useProgress();
   const [stage, setStage] = useState(0);
   const [triedDemo, setTriedDemo] = useState(false);
   const [answer, setAnswer] = useState<number | null>(null);
@@ -32,7 +32,7 @@ export default function LessonPlayer({ lesson, content, next }: {
   }, [stage, finished]);
 
   function previousStage() {
-    if (stage === 2) setTriedDemo(false);
+    if (stage === 1) setTriedDemo(false);
     setChecked(false);
     setAnswer(null);
     setStage(stage - 1);
@@ -67,7 +67,7 @@ export default function LessonPlayer({ lesson, content, next }: {
       <header className="shell lesson-top">
         <Link href="/" className="back-link"><span aria-hidden="true">←</span> Course map</Link>
         <p>{lesson.title}</p>
-        <span className="xp-counter"><span aria-hidden="true">✦</span> {completed.length * lessonXp} XP</span>
+        <span className="xp-counter"><span aria-hidden="true">✦</span> {xp} XP</span>
       </header>
       <main className="shell lesson-shell">
         <section className={finished ? "lesson-finish" : "lesson-sheet"} aria-labelledby="lesson-heading">
@@ -86,22 +86,13 @@ export default function LessonPlayer({ lesson, content, next }: {
               <>
                 {stage === 0 && content.explanation.split("\n").map(line => <p key={line}>{line}</p>)}
                 {stage === 1 && <p>{content.demoInstruction}</p>}
-                {stage === 2 && <p>Choose one answer.</p>}
-                {stage === 3 && (
-                  <>
-                    <p>{content.takeaway}</p>
-                    {content.resource && (
-                      <a className="resource-link" href={content.resource.url} target="_blank" rel="noreferrer">
-                        {content.resource.label} <span className="sr-only">(opens in a new tab)</span> ↗
-                      </a>
-                    )}
-                  </>
-                )}
+                {stage === 2 && <p>{content.scenario}</p>}
+                {stage === 3 && <p>{content.takeaway}</p>}
               </>
             )}
           </div>
-          {finished || stage === 0 || stage === 3 ? <LessonScene demo={content.demo} /> :
-            stage === 1 ? <LessonDemo name={content.demo} onInteract={() => setTriedDemo(true)} /> : (
+          {(finished || stage === 0 || stage === 3) && <LessonScene demo={content.demo} />}
+          {!finished && stage === 2 && (
               <div className="quiz-panel">
                 <fieldset className="choices" disabled={checked}>
                   <legend className="sr-only">{content.question}</legend>
@@ -117,7 +108,12 @@ export default function LessonPlayer({ lesson, content, next }: {
                   {checked && <p className="quiz-feedback" data-correct={correct}><strong>{correct ? "Correct. " : "Try another answer. "}</strong>{correct ? content.feedback : content.hint}</p>}
                 </div>
               </div>
-            )}
+          )}
+          {!finished && stage >= 1 && (
+            <div hidden={stage !== 1}>
+              <LessonDemo name={content.demo} onInteract={() => setTriedDemo(true)} />
+            </div>
+          )}
         </section>
       </main>
       {!finished && (
