@@ -3,7 +3,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
-  --button: #5264e8;
 }
 
 .shell { width: min(1120px, 89%); margin-inline: auto; }
@@ -18,8 +17,6 @@
 .back-link { display: flex; align-items: center; gap: 10px; justify-self: start; color: var(--muted); }
 .back-link span { font-size: 1.4rem; line-height: 1; }
 .back-link:hover, .resource-link:hover { color: var(--text); }
-.xp-counter { justify-self: end; color: var(--pink); font-weight: 900; white-space: nowrap; }
-.xp-counter span { font-size: 1.2rem; margin-right: 4px; }
 
 .lesson-shell { align-self: center; padding-block: clamp(42px, 8vh, 100px); }
 .lesson-sheet, .lesson-finish {
@@ -28,7 +25,7 @@
   align-items: center;
   gap: clamp(36px, 6vw, 92px);
 }
-.lesson-content { color: var(--muted); font-size: clamp(1.05rem, 1.33vw, 1.22rem); line-height: 1.55; overflow-wrap: anywhere; }
+.lesson-content { color: var(--muted); font-size: clamp(1.05rem, 1.38vw, 1.22rem); line-height: 1.55; overflow-wrap: anywhere; }
 .eyebrow {
   color: var(--pink);
   font: 700 .84rem var(--font-label);
@@ -37,8 +34,7 @@
 }
 .lesson-content h1 {
   color: var(--text);
-  font-weight: 850;
-  font-size: clamp(2.1rem, 3.4vw, 3.25rem);
+  font-size: clamp(2.1rem, 3.55vw, 3.25rem);
   line-height: 1.12;
   letter-spacing: -.03em;
   text-wrap: balance;
@@ -46,7 +42,7 @@
   outline: none;
 }
 .lesson-content p + p { margin-top: 14px; }
-.lesson-scene { width: 100%; border-radius: 16px; box-shadow: 0 6px 0 var(--line); }
+.lesson-scene { width: 100%; border-radius: 15px; box-shadow: 0 6px 0 var(--line); }
 .award { color: var(--success); font-weight: 800; }
 .finish-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 
@@ -69,16 +65,16 @@
   font-size: 1rem;
   font-weight: 850;
   min-height: 48px;
-  border-radius: 10px;
+  border-radius: 9px;
   cursor: pointer;
   padding: 10px 18px;
 }
 .primary-button {
   justify-self: end;
   min-width: 162px;
-  background: var(--button);
+  background: var(--action);
   color: white;
-  box-shadow: 0 4px #3544a9;
+  box-shadow: 0 4px var(--action-shadow);
   gap: 14px;
 }
 .primary-button span { font-size: 1.3rem; line-height: 1; }
@@ -95,7 +91,7 @@
 .answer-choice, .lab-option {
   background: var(--surface);
   border: 2px solid var(--line);
-  border-radius: 12px;
+  border-radius: 11px;
   padding: 16px;
   font-weight: 750;
   text-align: left;
@@ -107,7 +103,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--raised);
   color: var(--accent);
   font-weight: 900;
@@ -132,17 +128,17 @@
 .demo .lab-option:disabled:not([aria-pressed="true"]) { opacity: .64; }
 .demo .lab-option[aria-pressed="true"] { border-color: var(--accent); }
 .demo blockquote { font-size: 1.28rem; font-weight: 850; line-height: 1.3; }
-.portrait { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; }
+.portrait { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 13px; }
 .lab-credit, .lab-hint { color: var(--muted); }
 .demo a { color: var(--accent); text-decoration: underline; }
 .demo .secondary-button { justify-self: stretch; }
-.lab-result, .notice { padding: 18px; border-radius: 14px; display: grid; gap: 10px; }
+.lab-result, .notice { padding: 18px; border-radius: 13px; display: grid; gap: 10px; }
 .notice { background: var(--surface); border: 1px solid var(--line); }
 .notice label, .notice .sample-count, .poll-count { display: flex; justify-content: space-between; }
 .notice input { width: 100%; min-height: 32px; accent-color: var(--accent); cursor: pointer; }
 .lab-result { background: var(--raised); }
 .lab-result p { color: var(--muted); }
-.poll-bar { height: 16px; border-radius: 5px; overflow: hidden; background: var(--pink); }
+.poll-bar { height: 16px; border-radius: 4px; overflow: hidden; background: var(--pink); }
 .poll-bar span { display: block; height: 100%; background: var(--accent); }
 .poll-count strong:first-child { color: var(--accent); }
 .poll-count strong:last-child { color: var(--pink); }
@@ -156,8 +152,8 @@
   .lesson-top p { grid-row: 2; grid-column: 1 / -1; }
   .lesson-shell { padding-block: 28px; }
   .lesson-sheet, .lesson-finish { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .lesson-scene { grid-row: 1; max-height: 28svh; width: auto; max-width: 100%; justify-self: center; border-radius: 10px; }
-  .lesson-content h1 { margin-block: 12px 16px; font-size: clamp(2rem, 7.36vw, 2.6rem); }
+  .lesson-scene { grid-row: 1; max-height: 28svh; width: auto; max-width: 100%; justify-self: center; border-radius: 9px; }
+  .lesson-content h1 { margin-block: 12px 16px; font-size: clamp(2rem, 7.7vw, 2.6rem); }
   .lesson-actions { grid-template-columns: 1fr auto; padding-block: 18px 24px; }
   .stage-list { grid-row: 1; grid-column: 1 / -1; }
   .stage-list li { flex: 1; font-size: .72rem; }
