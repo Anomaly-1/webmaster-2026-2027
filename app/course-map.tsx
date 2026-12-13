@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useLayoutEffect, useRef, useState } from "react";
 import { course, lessonHref, playableLessons } from "./course";
 import { CourseNavigation, Icon } from "./course-navigation";
-import { useProgress } from "./progress";
+import { CourseStats } from "./course-stats";
+import { useProgress, useStreak } from "./progress";
 
 const lessonIds = course.flatMap(section => section.lessons.map(lesson => lesson.id));
 
@@ -26,18 +28,53 @@ function route(slope: number) {
   ].join(" ");
 }
 
+const signalTraces = [
+  { path: "M204 220l-60 35-42-24-67 39 62 36-43 25 24 14-43 25", end: [35, 370] },
+  { path: "M458 311l-90 52 53 31", end: [421, 394] },
+];
+
 function Circuit() {
+  const svg = useRef<SVGSVGElement>(null);
+  const [slope, setSlope] = useState(.6);
+
+  useLayoutEffect(() => {
+    const board = svg.current;
+    if (!board) return;
+    function measure(width: number, height: number) {
+      if (width && height) {
+        // The SVG and tile rows scale independently. Match the rendered tile's 30° edge.
+        setSlope(width < 480 ? Math.tan(Math.PI / 6) * (width / 500) / (height / 480) : .6);
+      }
+    }
+    measure(board.clientWidth, board.clientHeight);
+    const observer = new ResizeObserver(([entry]) => measure(entry.contentRect.width, entry.contentRect.height));
+    observer.observe(board);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <svg className="circuit" aria-hidden="true" viewBox="0 0 500 480" preserveAspectRatio="none">
+    <>
+    <svg className="circuit" aria-hidden="true" viewBox="0 0 500 480">
       <g className="traces">
-        <path d="M40 60l92 53-35 20 26 15-59 34M204 220l-60 35-42-24-67 39 62 36-43 25 24 14-43 25M43 410l60 35 47-27" />
-        <path d="M453 30l-41 24 32 18M458 311l-90 52 53 31M353 404l76 44" />
+        <path d="M40 60l92 53-35 20 26 15-59 34M43 410l60 35 47-27" />
+        <path d="M453 30l-41 24 32 18M353 404l76 44" />
+        {signalTraces.map(({ path }) => <path key={path} d={path} />)}
         {[[40,60],[64,182],[204,220],[35,370],[43,410],[150,418],[453,30],[444,72],[458,311],[421,394],[353,404],[429,448]].map(([x,y]) =>
           <ellipse key={x + "-" + y} cx={x} cy={y} rx="5" ry="3" />)}
       </g>
-      <path className="route-line wide" d={route(.6)} />
-      <path className="route-line narrow" d={route(.45)} />
+      <g className="trace-signals">
+        {signalTraces.map(({ path, end: [x, y] }) => (
+          <g className="trace-signal" key={path}>
+            <path d={path} pathLength="100" />
+            <ellipse cx={x} cy={y} rx="5" ry="3" />
+          </g>
+        ))}
+      </g>
     </svg>
+    <svg ref={svg} className="circuit" aria-hidden="true" viewBox="0 0 500 480" preserveAspectRatio="none">
+      <path className="route-line" d={route(slope)} />
+    </svg>
+    </>
   );
 }
 
@@ -63,19 +100,39 @@ function Tile({ done, locked, index }: { done: boolean; locked: boolean; index: 
   );
 }
 
+function MapEntrance() {
+  return (
+    <div className="map-entrance" aria-hidden="true" onAnimationEnd={event => {
+      if (event.target === event.currentTarget) document.documentElement.dataset.mapEntered = "true";
+    }}>
+      <div className="entrance-mark">
+        <svg viewBox="0 0 304 64" fill="none">
+          <path className="wire" d="M4 46h65l34-29h49l-21 30h46l34-29h89" />
+          <path className="pulse blue" pathLength="1" d="M4 46h65l34-29h49l-21 30h46l34-29h89" />
+          <path className="pulse pink" pathLength="1" d="M300 18h-89l-34 29h-46l21-30h-49L69 46H4" />
+        </svg>
+        <b>neura</b>
+      </div>
+    </div>
+  );
+}
+
 export default function CourseMap() {
-  const { completed, xp } = useProgress();
+  const { completed } = useProgress();
+  const streak = useStreak();
   const recommended = playableLessons.find(lesson => !completed.includes(lesson.id));
 
   return (
     <div className="path-page" id="learn">
+      <MapEntrance />
       <CourseNavigation />
       <div className="course-area">
         <main>
           <div className="banner">
             <div><small>AI literacy course</small><h1>Learning path</h1></div>
-            <a href="#outline" aria-label="Course guide"><Icon name="guide" /> Course guide</a>
+            <a href="#outline" aria-label="Course guide" title="Course guide"><Icon name="guide" /></a>
           </div>
+          <CourseStats completed={completed.length} streak={streak} compact />
           {course.map(section => (
             <section className="path-module" key={section.id} id={section.id}
               aria-labelledby={section.id + "-heading"}>
@@ -108,10 +165,7 @@ export default function CourseMap() {
           ))}
         </main>
         <aside aria-label="Course information">
-          <div className="stats">
-            <span><Icon name="layers" />{course.length} modules</span>
-            <span><Icon name="star" />{xp} XP</span>
-          </div>
+          <CourseStats completed={completed.length} streak={streak} />
           {recommended ? (
             <section className="panel feature">
               <small>{completed.length ? "Next lesson" : "First lesson"}</small>
@@ -137,7 +191,7 @@ export default function CourseMap() {
             <h2><Icon name="progress" />Lesson progress</h2>
             <p>{completed.length} of {lessonIds.length} complete</p>
             <progress value={completed.length} max={lessonIds.length} aria-label="Lesson completion" />
-            <p>Progress and XP are saved on this device.</p>
+            <p>Finish a lesson each day to keep your streak. Your progress is saved on this device.</p>
           </section>
         </aside>
       </div>

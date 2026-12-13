@@ -69,8 +69,6 @@ export const previousLessons = new Map([
   ["when-ai-gets-it-wrong", "identifying-bias"],
 ]);
 
-export const lessonXp = 20;
-
 export function lessonHref(id: string) {
   return `/lessons/${id}`;
 }

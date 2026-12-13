@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { lessonHref, lessonXp, type LessonSummary } from "../course";
+import { lessonHref, type LessonSummary } from "../course";
 import type { LessonContent } from "../lesson-content";
-import { completeLesson, useProgress } from "../progress";
+import { completeLesson } from "../progress";
 import LessonDemo from "./demos";
 import LessonScene from "./lesson-scene";
 import "./lesson.css";
@@ -16,14 +16,12 @@ export default function LessonPlayer({ lesson, content, next }: {
   content: LessonContent;
   next?: LessonSummary;
 }) {
-  const { xp } = useProgress();
   const [stage, setStage] = useState(0);
   const [triedDemo, setTriedDemo] = useState(false);
   const [answer, setAnswer] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
-  const [earned, setEarned] = useState<number | null>(null);
+  const [finished, setFinished] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
-  const finished = earned !== null;
   const correct = answer === content.correct;
 
   useEffect(() => {
@@ -51,7 +49,8 @@ export default function LessonPlayer({ lesson, content, next }: {
       }
     }
     if (stage === stages.length - 1) {
-      setEarned(completeLesson(lesson.id) ? lessonXp : 0);
+      completeLesson(lesson.id);
+      setFinished(true);
       return;
     }
     setStage(stage + 1);
@@ -67,7 +66,6 @@ export default function LessonPlayer({ lesson, content, next }: {
       <header className="shell lesson-top">
         <Link href="/" className="back-link"><span aria-hidden="true">←</span> Course map</Link>
         <p>{lesson.title}</p>
-        <span className="xp-counter"><span aria-hidden="true">✦</span> {xp} XP</span>
       </header>
       <main className="shell lesson-shell">
         <section className={finished ? "lesson-finish" : "lesson-sheet"} aria-labelledby="lesson-heading">
@@ -76,7 +74,7 @@ export default function LessonPlayer({ lesson, content, next }: {
             <h1 id="lesson-heading" ref={heading} tabIndex={-1}>{finished ? lesson.title : title}</h1>
             {finished ? (
               <>
-                <p className="award">{earned ? `You earned ${earned} XP.` : "You’ve already earned XP for this lesson."}</p>
+                <p className="award">Today counts toward your streak.</p>
                 <div className="finish-links">
                   {next && <Link href={lessonHref(next.id)} className="primary-button">Next lesson →</Link>}
                   <Link href="/" className={next ? "secondary-button" : "primary-button"}>Back to course map</Link>
